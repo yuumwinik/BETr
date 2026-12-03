@@ -1,13 +1,13 @@
 # BETr Belize Online
 
-BETr is a Belize-born social gaming and entertainment platform foundation. This workspace currently contains a responsive Next.js interface foundation and non-functional route shells. It is not a licensed or operational gaming, wagering, payment, or financial service.
+BETr is a Belize-born social gaming and entertainment platform foundation. This workspace contains a responsive Next.js interface and Supabase email/password and Google authentication foundation. It is not a licensed or operational gaming, wagering, payment, or financial service.
 
 ## Current state
 
 - Next.js App Router, React, strict TypeScript, Tailwind CSS 4, and ESLint.
 - Premium dark-first BETr design system with a system-preference light theme.
-- Public landing page, player navigation shells, account availability screens, and private House placeholders.
-- Local Supabase URL and publishable key are configured in the ignored `.env.local` file. There is no authentication, database schema, player data, or external feed connected yet.
+- Public landing page, player navigation, email sign-up/sign-in, Google OAuth, password recovery, protected player routes, and profile editing.
+- Local Supabase URL and publishable key are configured in the ignored `.env.local` file. Apply the profile migration in `supabase/migrations/` before profile persistence can work.
 - No deposits, real-money wagers, purchases, cash withdrawals, or redeemable rewards are enabled.
 - Any future simulated credits must have no cash value, purchase path, transfer path, or redemption rights.
 

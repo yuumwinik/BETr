@@ -4,7 +4,7 @@ Updated: 2026-12-03
 
 ## Phase 1 — Workspace inspection and foundation
 
-**Status: Foundation implemented; checks passed.**
+**Status: Auth foundation implemented locally; Supabase migration and live sign-in still require owner setup.**
 
 Completed:
 
@@ -13,21 +13,26 @@ Completed:
 - Created a responsive BETr landing page and player/House interface shells.
 - Added responsive navigation, typography/color tokens, dark styling, system light-theme support, reduced-motion handling, PWA manifest, and a BETr SVG mark.
 - Added architecture, security, database, financial model, integration, deployment, and development documentation.
-- Marked the House portal and account flows unavailable until security infrastructure exists.
+- Added Supabase SSR/browser clients and Next.js 16 Proxy session refresh.
+- Replaced placeholder account pages with email/password sign-up and sign-in, Google OAuth, password recovery, and password update flows.
+- Protected player routes and added a self-service profile screen with sign-out.
+- Added a first RLS-protected `profiles` migration and setup instructions. The migration has not been run against the remote project.
+- Added the local `NEXT_PUBLIC_SITE_URL` setting; `.env.local` remains ignored.
+- House authorization is still unavailable and is separate from player sign-in.
 - Documented that real-money activity is disabled and demo credits, if added later, have no cash value.
 
 Checks:
 
-- `npm run typecheck`: passed.
-- `npm run lint`: passed.
+- `npm run typecheck`: passed after auth changes.
+- `npm run lint`: passed without warnings.
 - `npm run format:check`: passed.
-- `npm run build`: passed with Next.js 16.5.0.
+- `npm run build`: passed with Next.js 16.5.0 after auth changes.
 - Production HTTP smoke checks: passed for the landing page, player routes, account placeholders, House placeholder routes, PWA assets, redirects, and unknown-route 404 responses.
 - Browser visual regression and viewport matrix: not run. No browser test suite is configured yet.
 
 ## Not implemented
 
-- Supabase, database migrations, RLS, authentication, player profiles, or House authorization.
+- Applying the profile migration remotely, SMTP delivery verification, live Google/email sign-in acceptance, or House authorization.
 - Playable games, matchmaking, AI opponents, wallet logic, or transactions.
 - Sports feeds, verified Bolito results, or prediction logic.
 - Any payment, withdrawal, wagering, redemption, or real-money operations.
@@ -35,9 +40,10 @@ Checks:
 
 ## Supabase configuration
 
-- The supplied project URL and publishable key are stored in the root `.env.local` file, which is excluded from Git.
-- No Supabase client, authentication, database schema, RLS policy, or remote database connection has been implemented.
-- The publishable key is intended for application code and is not a substitute for RLS. Do not create or share a server secret key until a specific privileged server-side feature requires one.
+- The project URL, publishable key, and local site URL are stored in root `.env.local`, excluded from Git.
+- Email and Google providers were enabled in Supabase Auth at inspection time. This confirms provider settings, not end-to-end sign-in or deliverable email.
+- The profile migration is local only. Apply it in Supabase before profile persistence works. Configure custom SMTP and the local/deployed redirect allowlist before accepting outside users.
+- The publishable key is intended for application code and is not a substitute for RLS. The current app does not require a Supabase secret/service-role key.
 
 ## GitHub
 

@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { Coins } from "lucide-react";
 import { PlayerMobileNav, PlayerSidebarNav } from "@/components/app/player-nav";
+import { signOut } from "@/lib/auth/actions";
 
-export function PlayerShell({ children }: Readonly<{ children: React.ReactNode }>) {
+export function PlayerShell({
+  children,
+  email,
+}: Readonly<{ children: React.ReactNode; email: string }>) {
   return (
     <div className="app-shell">
       <aside className="app-sidebar">
@@ -29,9 +33,14 @@ export function PlayerShell({ children }: Readonly<{ children: React.ReactNode }
             <span className="credit-pill">
               <Coins size={14} /> Demo only
             </span>
-            <span className="profile-dot" aria-label="Guest profile">
-              G
+            <span className="profile-dot" aria-label={`Signed in as ${email}`}>
+              {email.slice(0, 1).toUpperCase() || "P"}
             </span>
+            <form action={signOut}>
+              <button className="text-button" type="submit">
+                Sign out
+              </button>
+            </form>
           </div>
         </header>
         <main>{children}</main>

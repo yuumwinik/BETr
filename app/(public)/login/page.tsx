@@ -1,5 +1,5 @@
-import { AvailabilityPage } from "@/components/app/availability-page";
+import { AuthForm } from "@/components/auth/auth-form";
 export const metadata = { title: "Log in" };
 export default function LoginPage() {
-  return <AvailabilityPage title="Welcome back." area="PLAYER ACCOUNT" />;
+  return <AuthForm mode="login" />;
 }

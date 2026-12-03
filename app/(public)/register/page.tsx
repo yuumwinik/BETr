@@ -1,5 +1,5 @@
-import { AvailabilityPage } from "@/components/app/availability-page";
+import { AuthForm } from "@/components/auth/auth-form";
 export const metadata = { title: "Create an account" };
 export default function RegisterPage() {
-  return <AvailabilityPage title="Your BETr story starts soon." area="PLAYER ACCOUNT" />;
+  return <AuthForm mode="register" />;
 }

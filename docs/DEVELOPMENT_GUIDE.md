@@ -10,7 +10,7 @@
 - `npm run format` / `npm run format:check` — apply/check Prettier formatting.
 - `npm run build` — production build.
 
-The root `.env.local` contains the supplied Supabase project URL and publishable key. It is ignored by Git. No Supabase client, authentication flow, or database query uses them yet.
+The root `.env.local` contains the Supabase project URL, publishable key, and `NEXT_PUBLIC_SITE_URL`. It is ignored by Git. Do not add service-role or OAuth client secrets to the browser environment. Authentication uses the publishable key with Supabase SSR cookies.
 
 ## Working rules
 
@@ -24,4 +24,4 @@ The root `.env.local` contains the supplied Supabase project URL and publishable
 
 ## Workspace boundary
 
-At initial inspection, this directory was empty and Git resolved upward to `C:\`, showing unrelated owner files as untracked. No Git repository was created here. Verify or establish the intended repository boundary before staging or committing.
+The project-local `.git` repository is connected to the BETr GitHub remote. Keep commits scoped to this repository and never stage `.env.local`.
