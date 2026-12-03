@@ -39,6 +39,9 @@ Checks:
 - No Supabase client, authentication, database schema, RLS policy, or remote database connection has been implemented.
 - The publishable key is intended for application code and is not a substitute for RLS. Do not create or share a server secret key until a specific privileged server-side feature requires one.
 
-## Git workspace note
+## GitHub
 
-Git currently resolves this folder to `C:\` and reports unrelated files outside the requested project directory. No Git initialization or parent-level cleanup was performed. Confirm the intended repository boundary before using Git commands to stage or commit this project.
+- Created a project-local Git repository on `main` and connected `origin` to the owner's empty GitHub repository.
+- Pushed the foundation as commit `9e8eac1` (`Add BETr product foundation`).
+- `.env.local` is ignored and was confirmed absent from the pushed tree.
+- The parent `C:\` Git repository still exists, but all BETr commits and pushes use this project-local repository.
