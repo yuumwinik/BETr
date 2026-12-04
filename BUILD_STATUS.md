@@ -41,13 +41,13 @@ Checks:
 ## Supabase configuration
 
 - The project URL, publishable key, and local site URL are stored in root `.env.local`, excluded from Git.
-- Email and Google providers were enabled in Supabase Auth at inspection time. This confirms provider settings, not end-to-end sign-in or deliverable email.
+- Earlier Supabase Auth settings showed email and Google enabled, with signups allowed and email confirmation required. The latest API probe now returns `401 Invalid API key` from Auth and Data API endpoints, so the current local publishable key must be checked against the exact project before connectivity can be confirmed.
 - The profile migration is local only. Apply it in Supabase before profile persistence works. Configure custom SMTP and the local/deployed redirect allowlist before accepting outside users.
 - The publishable key is intended for application code and is not a substitute for RLS. The current app does not require a Supabase secret/service-role key.
 
 ## GitHub
 
 - Created a project-local Git repository on `main` and connected `origin` to the owner's empty GitHub repository.
-- Pushed the foundation as commit `9e8eac1` (`Add BETr product foundation`).
+- Pushed the auth foundation; current latest commit is `292d9f2` (`Restrict profile updates to display name`). Local `main` matches `origin/main`.
 - `.env.local` is ignored and was confirmed absent from the pushed tree.
 - The parent `C:\` Git repository still exists, but all BETr commits and pushes use this project-local repository.
