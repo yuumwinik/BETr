@@ -51,6 +51,6 @@ Checks:
 
 ## GitHub
 
-- Project-local Git repository on `main` is connected to the BETr GitHub repository. Current interface changes are ready to commit and push.
+- Project-local Git repository on `main` is connected to the BETr GitHub repository. Interface changes are pushed in commit `4c7d93e` (`Build interactive player dashboard and games`), and local `main` matches `origin/main`.
 - `.env.local` is ignored and absent from the repository.
 - The parent `C:\` Git repository still exists, but all BETr commits and pushes use this project-local repository.
