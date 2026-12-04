@@ -7,10 +7,12 @@ import { emptyAuthActionState } from "@/lib/auth/action-state";
 export function ProfileForm({
   email,
   displayName,
+  isGuest = false,
   action,
 }: {
   email: string;
   displayName: string;
+  isGuest?: boolean;
   action: (state: AuthActionState, formData: FormData) => Promise<AuthActionState>;
 }) {
   const [state, formAction, pending] = useActionState(action, emptyAuthActionState);
@@ -18,7 +20,12 @@ export function ProfileForm({
     <section className="foundation-card auth-card">
       <p className="eyebrow">PLAYER ACCOUNT</p>
       <h1>Your profile</h1>
-      <p>Signed in as {email}</p>
+      <p>{isGuest ? "You’re using a temporary guest session." : `Signed in as ${email}`}</p>
+      {isGuest && (
+        <p className="auth-message">
+          This guest session can’t be recovered after sign-out or clearing browser data.
+        </p>
+      )}
       <form action={formAction} className="auth-fields">
         <label>
           Display name

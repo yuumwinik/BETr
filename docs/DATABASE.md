@@ -8,6 +8,7 @@ The app now has a first versioned migration at `supabase/migrations/202612030100
 
 - In Supabase Auth URL configuration, set the local Site URL to `http://localhost:3000` and allow `http://localhost:3000/auth/callback`. Add the deployed origin and callback path when hosting is chosen.
 - In the Google provider settings, use the Web OAuth client ID and secret. Google's authorized redirect URI must exactly match the callback URI displayed by Supabase (on the Supabase project host).
+- To enable **Continue as guest**, turn on **Allow anonymous sign-ins** in Supabase Auth settings. Guest accounts are temporary Auth users and cannot be recovered after sign-out or clearing browser data. Add CAPTCHA/rate-limit protections before public launch.
 - Email confirmation is enabled. Configure and verify custom SMTP before inviting outside users; the default mail service can have restricted delivery and low limits.
 - Apply `supabase/migrations/20261203010000_profiles.sql` through the Supabase SQL Editor after reviewing it, or install/link the Supabase CLI and run migrations from the repository. Never put a service-role key in browser code or commit it.
 - Auth users created before the migration are not backfilled by the trigger. Insert a profile for any existing user using their Auth UUID and a display name.

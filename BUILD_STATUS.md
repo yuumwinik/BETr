@@ -15,6 +15,7 @@ Completed:
 - Added architecture, security, database, financial model, integration, deployment, and development documentation.
 - Added Supabase SSR/browser clients and Next.js 16 Proxy session refresh.
 - Replaced placeholder account pages with email/password sign-up and sign-in, Google OAuth, password recovery, and password update flows.
+- Added Supabase anonymous guest sign-in as a temporary fallback path; it requires enabling anonymous sign-ins in Supabase Auth.
 - Protected player routes and added a self-service profile screen with sign-out.
 - Added a first RLS-protected `profiles` migration and setup instructions. The migration has not been run against the remote project.
 - Added the local `NEXT_PUBLIC_SITE_URL` setting; `.env.local` remains ignored.
@@ -32,7 +33,7 @@ Checks:
 
 ## Not implemented
 
-- Applying the profile migration remotely, SMTP delivery verification, live Google/email sign-in acceptance, or House authorization.
+- Applying the profile migration remotely, enabling and testing anonymous sign-ins, SMTP delivery verification, live Google/email sign-in acceptance, or House authorization.
 - Playable games, matchmaking, AI opponents, wallet logic, or transactions.
 - Sports feeds, verified Bolito results, or prediction logic.
 - Any payment, withdrawal, wagering, redemption, or real-money operations.

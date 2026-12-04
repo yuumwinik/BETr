@@ -17,6 +17,7 @@ export default async function ProfilePage() {
     <ProfileForm
       email={user?.email ?? ""}
       displayName={profile?.display_name ?? String(user?.user_metadata?.display_name ?? "")}
+      isGuest={Boolean(user?.is_anonymous)}
       action={updateProfile}
     />
   );

@@ -6,7 +6,8 @@ import { signOut } from "@/lib/auth/actions";
 export function PlayerShell({
   children,
   email,
-}: Readonly<{ children: React.ReactNode; email: string }>) {
+  isGuest = false,
+}: Readonly<{ children: React.ReactNode; email: string; isGuest?: boolean }>) {
   return (
     <div className="app-shell">
       <aside className="app-sidebar">
@@ -27,14 +28,18 @@ export function PlayerShell({
             <span className="brand-mark">B</span>
           </Link>
           <div className="breadcrumb">
-            Player space <span aria-hidden="true">/</span> Demonstration
+            {isGuest ? "Guest session" : "Player space"} <span aria-hidden="true">/</span>{" "}
+            Demonstration
           </div>
           <div className="shell-top-actions">
             <span className="credit-pill">
               <Coins size={14} /> Demo only
             </span>
-            <span className="profile-dot" aria-label={`Signed in as ${email}`}>
-              {email.slice(0, 1).toUpperCase() || "P"}
+            <span
+              className="profile-dot"
+              aria-label={isGuest ? "Guest session" : `Signed in as ${email}`}
+            >
+              {isGuest ? "G" : email.slice(0, 1).toUpperCase() || "P"}
             </span>
             <form action={signOut}>
               <button className="text-button" type="submit">

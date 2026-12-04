@@ -10,5 +10,9 @@ export default async function PlayerLayout({ children }: Readonly<{ children: Re
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  return <PlayerShell email={user.email ?? ""}>{children}</PlayerShell>;
+  return (
+    <PlayerShell email={user.email ?? ""} isGuest={user.is_anonymous}>
+      {children}
+    </PlayerShell>
+  );
 }

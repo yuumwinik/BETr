@@ -89,6 +89,33 @@ export async function signInWithGoogle(): Promise<void> {
   redirect(data.url);
 }
 
+export async function signInAsGuest(
+  previousState: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
+  void previousState;
+  if (formData.get("intent") !== "guest") {
+    return { message: "Guest sign-in could not be started. Please try again." };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { data: current } = await supabase.auth.getUser();
+  if (current.user) redirect("/dashboard");
+
+  const { error } = await supabase.auth.signInAnonymously({
+    options: { data: { display_name: "Guest" } },
+  });
+  if (error) {
+    return {
+      message:
+        "Guest access is not enabled yet. Enable anonymous sign-ins in Supabase Auth, then try again.",
+    };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/dashboard");
+}
+
 export async function requestPasswordReset(
   _previousState: AuthActionState,
   formData: FormData,

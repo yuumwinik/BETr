@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import {
   requestPasswordReset,
+  signInAsGuest,
   signIn,
   signInWithGoogle,
   signUp,
@@ -23,6 +24,10 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           ? requestPasswordReset
           : updatePassword;
   const [state, formAction, pending] = useActionState(action, emptyAuthActionState);
+  const [guestState, guestAction, guestPending] = useActionState(
+    signInAsGuest,
+    emptyAuthActionState,
+  );
   const title = {
     login: "Welcome back.",
     register: "Create your BETr account.",
@@ -41,6 +46,29 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             Continue with Google
           </button>
         </form>
+      )}
+      {(mode === "login" || mode === "register") && (
+        <div className="guest-access">
+          <form action={guestAction}>
+            <input type="hidden" name="intent" value="guest" />
+            <button
+              className="button button-secondary auth-button"
+              type="submit"
+              disabled={guestPending}
+            >
+              {guestPending ? "Starting guest session…" : "Continue as guest"}
+            </button>
+          </form>
+          {guestState.message && (
+            <p className="auth-message" role="status">
+              {guestState.message}
+            </p>
+          )}
+          <p>
+            Guest sessions are temporary and can’t be recovered after signing out or clearing
+            browser data.
+          </p>
+        </div>
       )}
       <form action={formAction} className="auth-fields">
         {mode === "register" && (

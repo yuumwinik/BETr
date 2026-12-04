@@ -258,6 +258,17 @@ a:focus-visible {
 .auth-links a {
   color: var(--accent);
 }
+.guest-access {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.guest-access > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
 .text-button {
   padding: 6px 8px;
   border: 1px solid var(--line-strong);
