@@ -1,12 +1,13 @@
 # BETr Belize Online
 
-BETr is a Belize-born social gaming and entertainment platform foundation. This workspace contains a responsive Next.js interface and Supabase email/password and Google authentication foundation. It is not a licensed or operational gaming, wagering, payment, or financial service.
+BETr is a Belize-born social gaming and entertainment platform foundation. This workspace contains a responsive Next.js interface, Supabase email/password and Google authentication, guest sessions, and two local practice games. It is not a licensed or operational gaming, wagering, payment, or financial service.
 
 ## Current state
 
 - Next.js App Router, React, strict TypeScript, Tailwind CSS 4, and ESLint.
 - Premium dark-first BETr design system with a system-preference light theme.
-- Public landing page, player navigation, email sign-up/sign-in, Google OAuth, password recovery, protected player routes, and profile editing.
+- Public landing page, player dashboard/navigation, email sign-up/sign-in, Google OAuth, password recovery, guest sessions, protected player routes, and profile editing.
+- Tic-Tac-Toe and Rock Paper Scissors are playable locally. Matchmaking, saved results, rewards, and game credits are not connected.
 - Local Supabase URL and publishable key are configured in the ignored `.env.local` file. Apply the profile migration in `supabase/migrations/` before profile persistence can work.
 - No deposits, real-money wagers, purchases, cash withdrawals, or redeemable rewards are enabled.
 - Any future simulated credits must have no cash value, purchase path, transfer path, or redemption rights.
@@ -32,7 +33,8 @@ The local Supabase variables are already in `.env.local` beside `package.json`. 
 
 ```text
 app/                     App Router pages, route groups, global styles, and House shell
-components/app/          Shared player shell and honest feature-availability states
+components/app/          Shared player shell and dashboard
+components/games/        Game hub and local practice games
 lib/site-routes.ts       Navigation and static route content
 public/                  PWA manifest and BETr vector mark
 docs/                    Architecture, database, security, operations, and setup notes

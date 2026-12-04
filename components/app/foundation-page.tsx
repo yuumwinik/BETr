@@ -27,9 +27,9 @@ export function FoundationPage({ section }: { section: string }) {
         </span>
         <h2 id="foundation-title">A clear starting point</h2>
         <p>
-          This is a navigable interface shell. Authentication, player data, live sports information,
-          and game outcomes are not connected yet. BETr will show verified information and clearly
-          label unavailable features.
+          This section is still being built. Sign-in is available, but this page has no connected
+          player data, multiplayer service, verified live feed, or saved activity yet. Local
+          practice games are available from the Games section.
         </p>
       </section>
       <div className="route-grid" aria-label="Explore BETr sections">

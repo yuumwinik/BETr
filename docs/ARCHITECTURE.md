@@ -2,7 +2,9 @@
 
 ## Current implementation
 
-BETr is a Next.js App Router application using React Server Components by default. Static route content lives in `lib/site-routes.ts`; route components stay small and presentational. A small client boundary in `components/app/player-nav.tsx` reads the current path to highlight the active navigation item. Tailwind CSS 4 is installed for utility use, with the BETr design system implemented in `app/globals.css`.
+BETr is a Next.js App Router application using React Server Components by default. Shared navigation copy lives in `lib/site-routes.ts`; route components stay small and presentational. A small client boundary in `components/app/player-nav.tsx` reads the current path to highlight the active navigation item. Tailwind CSS 4 is installed for utility use, with the BETr design system implemented in `app/globals.css`.
+
+Supabase SSR authentication supports email/password, Google OAuth, password recovery, player route protection, and optional anonymous guest sign-in. The dashboard reads the signed-in identity. The games hub includes two local browser-only practice games. Game outcomes are not server-validated or persisted, and must not be used for credits, wagers, or prizes.
 
 Route groups separate public account pages from player pages without adding URL prefixes. `/house/*` has its own layout. Its pages contain no staff data and clearly report that authorization is not yet configured.
 
@@ -24,11 +26,11 @@ Do not put business rules or financial authority in visual components. Do not cr
 ## Infrastructure decisions
 
 - Next.js App Router and TypeScript are the only application backend/runtime.
-- The Supabase URL and publishable key are configured locally in `.env.local`; no client or database connection is implemented yet.
-- Vercel and GitHub are deployment targets, not connected services.
+- The Supabase URL and publishable key are configured locally in `.env.local`; Auth endpoints are reachable. The profile migration remains unapplied to the hosted project.
+- GitHub is connected to the project-local repository and current work is pushed there. Vercel remains unconnected.
 - No external API or payment integration is active.
 - PWA metadata is a foundation only; offline data or push notifications are not implemented.
 
 ## Route plan
 
-Implemented interface shells include `/`, account availability pages, player sections, and `/house/*`. Future nested game routes and API handlers should be introduced only alongside working server-validated functionality. Route presence alone does not imply an implemented feature.
+Implemented routes include `/`, functional account pages, the player shell, a personalized dashboard, two local practice games under `/games/[gameId]`, and placeholder player sections. `/house/*` remains a public placeholder with no staff authorization and must not hold real administrative data. Route presence alone does not imply an implemented backend feature.

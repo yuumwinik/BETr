@@ -1,5 +1,5 @@
-import { FoundationPage } from "@/components/app/foundation-page";
+import { GameHub } from "@/components/games/game-hub";
 export const metadata = { title: "Games" };
 export default function GamesPage() {
-  return <FoundationPage section="games" />;
+  return <GameHub />;
 }

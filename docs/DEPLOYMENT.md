@@ -8,7 +8,7 @@ Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm run format:check`, and `
 
 ## Vercel and Supabase
 
-The local `.env.local` has the supplied Supabase URL and publishable key. No Supabase client or database feature is connected yet. Configure the same values separately in Vercel preview and production environments when those deployments are created. Never expose a Supabase secret key to client code.
+The local `.env.local` has the Supabase URL and publishable key, and the app uses Supabase Auth. The profile migration is not yet applied to the hosted project. GitHub is connected; Vercel has not been configured. Add the needed public variables to Vercel preview and production when those deployments are created. Never expose a Supabase secret key to client code.
 
 ## Before a regulated launch
 

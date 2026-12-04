@@ -40,19 +40,19 @@ export const playerPages: Record<string, { title: string; description: string; k
   games: {
     title: "Find your next game.",
     description:
-      "Explore quick games and friendly challenges. The first playable games will arrive in a future development phase.",
+      "Choose a local practice game. These first rounds run in your browser and do not save results or award credits.",
     kicker: "PLAY TOGETHER",
   },
   friends: {
     title: "Your circle, all here.",
     description:
-      "Friend discovery, requests, and invitations are planned for a future phase. No player accounts or personal information are available in this demo.",
+      "Friend discovery, requests, and invitations are planned for a future phase. No contact list or social graph is connected yet.",
     kicker: "YOUR PEOPLE",
   },
   matches: {
     title: "Every match has a story.",
     description:
-      "Matchmaking and match history will be added after player accounts and server-validated game sessions are ready.",
+      "Multiplayer matchmaking and saved match history are not connected yet. Browser practice rounds stay on your device.",
     kicker: "FRIENDLY COMPETITION",
   },
   sports: {
@@ -94,7 +94,7 @@ export const playerPages: Record<string, { title: string; description: string; k
   settings: {
     title: "Your account, your preferences.",
     description:
-      "Account controls will be introduced with secure authentication, privacy settings, and session management.",
+      "Secure sign-in is available. Privacy preferences and additional account controls are still being built.",
     kicker: "PREFERENCES",
   },
   "responsible-play": {
@@ -106,7 +106,7 @@ export const playerPages: Record<string, { title: string; description: string; k
   help: {
     title: "We’re building a better way to play.",
     description:
-      "This early foundation has no live accounts, payments, game outcomes, or external data feeds. More support options will be added as features arrive.",
+      "BETr currently offers account access and two local practice games. Social features, verified data feeds, and expanded support tools are still being built.",
     kicker: "HELP & SUPPORT",
   },
 };
